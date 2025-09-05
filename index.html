@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin-left: 400px;
+        height: 100vh;
+        width: 50vw;
+        border-radius: 2px solid black;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        background-color: linear-gradient(to right, #6793be, #b0becc);
+        padding: 20px;
+        box-sizing: border-box;
+        background: #f0f0f0;
+        overflow-y: scroll;
+      }
+      h2 {
+        text-align: center;
+      }
+      h1 {
+        text-align: center;
+      }
+
+      p {
+        margin: 0;
+      }
+      img {
+        max-width: 400px;
+        height: auto;
+      }
+      .read-more {
+        display: flex;
+        flex-direction: row;
+        height: 25px;
+        width: 100px;
+        margin-top: 10px;
+        padding: 5px 10px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>News App</h1>
+    <div id="news-container"></div>
+
+    <script>
+      fetch(
+        "    https://newsapi.org/v2/top-headlines?country=us&apiKey=e6817e7c911940ed8925b0e1f099c45c"
+      )
+        .then((response) => response.json())
+        .then((data) => {
+          const newsContainer = document.getElementById("news-container");
+          data.articles.forEach((article) => {
+            const newsItem = document.createElement("div");
+            newsItem.innerHTML = `
+                        <h2>${article.title}</h2>
+                        <p>${article.description}</p>
+                        <img src="${article.urlToImage}" alt="${article.title}">
+                        <a href="${article.url}" target="_blank" class="read-more">Read more</a>
+                    `;
+            newsContainer.appendChild(newsItem);
+          });
+        })
+        .catch((error) => console.error(error));
+    </script>
+  </body>
+</html>
